@@ -461,6 +461,15 @@ enum { LAT_AB = LAT_NADA + 1, LAT_VM };          /* so das teclas do KSUN HF123D
 static const u8 evento_lateral[LAT_VM + 1] = {7, 10, 28, 29, 12, 3, 36, 5, 0, 33, 0, 0, 30, 31};
 static const u8 funcao_ksun[4] = {LAT_AB, LAT_RAPIDO, LAT_VM, LAT_ESPECTRO};    /* o curto e o segurado de cada uma */
 
+/* The stock call-tone handler must see PF3 press and release events during TX. */
+__attribute__((noinline)) static unsigned pf3_call_tone_event(unsigned anterior, unsigned tecla)
+{
+    if (TX_ESTADO != 1 || ALARME == 1 ||
+        (tecla != TECLA_PF3 && (tecla != 255 || anterior != TECLA_PF3)))
+        return 0;
+    return 1;
+}
+
 /* A funcao da tecla a (o PF3 e a VFO/MR sao os impares), ou FICA_COM_A_FABRICA. A parte, para a laterais_tecla nao
  * passar da pilha de antes: a lanterna, embaixo dela, e o caminho mais fundo do laco do sinal (scripts/pilha.py). */
 #define FICA_COM_A_FABRICA 255u
@@ -494,6 +503,8 @@ unsigned laterais_tecla(unsigned k)
     u8 ev[2] = {0, 0};
 
     if ((a > TECLA_PF3 && !TECLA_KSUN(a)) || (!longa && (k == a || LIDA_1 != k || LIDA_2 != k)))
+        return 0;
+    if (pf3_call_tone_event(a, k))
         return 0;
     if (a == TECLA_PF3 && !longa && keyer_handle_qsk_button())
         return 1;
