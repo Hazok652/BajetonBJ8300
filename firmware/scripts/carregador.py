@@ -1,4 +1,4 @@
-"""O carregador de atualizacao do radio (o uart_update.bin, decompilado: docs/engenharia-reversa.md, secao 50),
+"""O carregador de atualizacao do radio (o uart_update.bin, decompilado: docs/reverse-engineering.md, secao 50),
 imitado para conferir antes de gravar o que ele regravaria de uma imagem por cima de outra.
 
 Uso: python -I carregador.py <antigo.anc> <novo.anc> [imagem]

@@ -1,10 +1,6 @@
 # 🔌 CHIRP with this firmware
 
-<p align="center">
-  <a href="chirp.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[📖 Wiki](README.en.md) · [🏠 Home page](../../README.en.md)
+[📖 Wiki](README.en.md) · [🏠 Home page](../../README.md)
 
 ## 📻 How to use CHIRP with this firmware
 

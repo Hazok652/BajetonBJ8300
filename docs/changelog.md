@@ -1,7 +1,5 @@
 # Version history
 
-> 🇧🇷 Português: [historico.md](historico.md)
-
 Dates are 2026. Every version was flashed and tested on the radio; whatever broke is recorded with
 its cause, because that is what stops it happening twice.
 
@@ -4079,7 +4077,7 @@ Both causes are in v15, above.
    behaviour on A and on B.
 
 The cause has **not been determined**. The survey of which routine draws each part of the main
-screen is in [mapa-da-tela.md](mapa-da-tela.md); until that closes with evidence from the
+screen is in [screen-map.md](screen-map.md); until that closes with evidence from the
 disassembly, there is no v14.
 
 **Fixed in v14** (above). v12 remains the last version actually tested on the radio.

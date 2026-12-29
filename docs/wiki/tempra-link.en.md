@@ -1,10 +1,6 @@
 # Tempra Link for the BJ-8300: the manual
 
-<p align="center">
-  <a href="tempra-link.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[📖 Wiki](README.en.md) · [🏠 Home page](../../README.en.md)
+[📖 Wiki](README.en.md) · [🏠 Home page](../../README.md)
 
 **Tempra Link** is the Windows program for the Bajeton BJ-8300 TEMPRA firmware. Over the programming cable, it reads,
 edits and writes the radio's channels, banks, AM/FM/SSB radio memories and settings, keeps backups, works as a **remote
@@ -492,4 +488,4 @@ The phone does not flash firmware: that stays with this one, over the cable ([Fi
 
 ---
 
-Tempra Link's code, tests and inner workings are in [tempralink/](../../tempralink/LEIAME.md).
+Tempra Link's code and tests are in [tempralink/](../../tempralink/).

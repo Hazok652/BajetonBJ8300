@@ -1,10 +1,6 @@
 # 📥 Flashing the firmware
 
-<p align="center">
-  <a href="gravar.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[📖 Wiki](README.en.md) · [🏠 Home page](../../README.en.md)
+[📖 Wiki](README.en.md) · [🏠 Home page](../../README.md)
 
 > [!IMPORTANT]
 > **Already on TEMPRA? First update Tempra Link to 1.7 and flash V4.7T with it.** 1.6 only knows versions up to V4.6T, and

@@ -1,6 +1,6 @@
 """Confere a tecla A/B com os bancos de cada vigia (v181 a v184 do firmware/src/bancos.c) no PC: as rotinas da troca de
 vigia e do filtro saem do proprio bancos.c e rodam sobre uma imitacao das de fabrica, como o desmontado as mostra
-(docs/engenharia-reversa.md, secoes 18 e 46):
+(docs/reverse-engineering.md, secoes 18 e 46):
 
   - a troca de lados (0x01E40E52): desarma a dupla escuta, inverte o lado em evidencia e troca as sombras do lado em
     evidencia e do outro (o modo, o canal, a zona, o canal cru e o VFO), sem tocar no canal guardado de cada lado

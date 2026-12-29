@@ -1,10 +1,6 @@
 # 🛠️ Development
 
-<p align="center">
-  <a href="desenvolvimento.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[📖 Wiki](README.en.md) · [🏠 Home page](../../README.en.md)
+[📖 Wiki](README.en.md) · [🏠 Home page](../../README.md)
 
 ## Cable tools
 
@@ -28,8 +24,8 @@ preview.png` (24-bit 160×138 BMP → RGB565, the same the CPS11 produces, check
 
 ## Building
 
-Anyone can build the firmware on Windows with just what is in the repository: the JieLi compiler
-(clang for `pi32v2`) comes with it, in [`tools/jl-toolchain-2.5.3`](../../tools/jl-toolchain-2.5.3/LEIA-ME.md),
+Anyone can build the firmware on Windows with just what is in the repository: The JieLi compiler
+(clang for `pi32v2`) comes with it, in [`tools/jl-toolchain-2.5.3`](../../tools/jl-toolchain-2.5.3/),
 and only two free programs are missing.
 
 **1. Install, once:**
@@ -51,7 +47,7 @@ sh firmware/build.sh
 
 It takes about two minutes. At the end you see `RESULTADO: tudo certo`, the four stack lines with `ok`
 and the finished file, **`firmware/build/BJ8300_BANK.anc`**: that is what you flash on the radio
-([how to flash](../../README.en.md#-how-to-flash-the-firmware-step-by-step)). If Git or Python is missing, `compilar.bat`
+([how to flash](../../README.md#-how-to-flash-the-firmware-step-by-step)). If Git or Python is missing, `compilar.bat`
 says which and where to get it.
 
 The build compiles `firmware/src/bancos.c` and `firmware/src/tela.c`, builds the `.anc` from the original

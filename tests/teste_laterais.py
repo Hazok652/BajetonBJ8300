@@ -1,5 +1,5 @@
 """Confere as laterais da v200 (firmware/src/rapido.c e o ptt_lateral do remoto.c) no PC: as rotinas saem dos proprios
-fontes e rodam sobre uma imitacao da maquina de teclas de fabrica (docs/engenharia-reversa.md, secao 62), a cada 10 ms:
+fontes e rodam sobre uma imitacao da maquina de teclas de fabrica (docs/reverse-engineering.md, secao 62), a cada 10 ms:
 a leitura (o gancho_teclas, com a lateral_ptt, a TECLA_PRESA e a laterais_tecla, na ordem do mensagem.c) entra no
 historico de tres leituras (b[0x146F0..0x146F2]); com as tres iguais a fabrica aceita: a tecla nova (b[0x7030], a
 conta b[0x14680] em 1), a mesma (a conta sobe, e na 100a manda o codigo longo) ou a soltura (manda o curto, a nao ser

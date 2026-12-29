@@ -55,7 +55,7 @@ PROTEGIDAS = [
 ENDERECO_CODIGO = 0x01E95C28
 # O arquivo TEMPRA (v187, jlfw.insere_tempra): o cabecalho onde a corrente de fabrica tinha o eq_cfg_hw.bin, os dados
 # logo depois (3 bytes ate o codigo, o .text e o resto apagado), num numero inteiro de setores de 4 KB, o menor que
-# cabe. Com 53 a imagem de 4 KB termina onde a VM comeca (0xCF000 na flash.bin; docs/engenharia-reversa.md, secao 50).
+# cabe. Com 53 a imagem de 4 KB termina onde a VM comeca (0xCF000 na flash.bin; docs/reverse-engineering.md, secao 50).
 TEMPRA_CAB = 0x01E95C05
 TEMPRA_SETOR = 0x1000
 TEMPRA_SETORES_MAX = 53
@@ -72,7 +72,7 @@ def monta_tempra(texto):
 
 # Vozes fora (v30, a pedido do dono). Os sons moram no diretorio "tone" logo depois do app.bin:
 # index.idx, as vozes C0..C49 (chines) e E0..E67 (ingles) e os bipes B0..B7. Toda voz toca por um de
-# tres caminhos (mapeados em docs/engenharia-reversa.md, secao 14), e cada um vira o "sem voz" que ja
+# tres caminhos (mapeados em docs/reverse-engineering.md, secao 14), e cada um vira o "sem voz" que ja
 # existe nele (sitio, bytes de fabrica, bytes novos, o que e):
 #  - a fila de sons (0x01E405E2), a unica que le a tabela de caminhos (0x01E5E8FC, lida so em
 #    0x01E40634): "ifs (r5 >= 118) {" vira "if (r5 < 118) goto" o retorno - numero de voz (0..117)
@@ -94,7 +94,7 @@ VOZES_REMENDOS = (
 # Os decodificadores G.729 e MP3 (v36 e v37). O G.729 e o das vozes .wtg, que nao tocam mais; o MP3
 # nao tem arquivo nenhum para tocar. Codigo e tabelas dos dois ocupam, colados, LIVRE..LIVRE_FIM,
 # dentro do app.bin, e ali mora o tela.o (secao .livre do bancos.ld). Provado no desmontado de
-# fabrica (docs/engenharia-reversa.md, secao 16):
+# fabrica (docs/reverse-engineering.md, secao 16):
 #  - a unica porta e o registro dos decodificadores (3 de 68 B a partir de 0x01E34838), lido so
 #    pelas duas buscas 0x01E2F1D2 (tipo exato) e 0x01E2F2CE (mascara), que so chamam um
 #    decodificador cujo tipo bate com o pedido;
@@ -128,7 +128,7 @@ CODIFICACOES_FORA = ((0x01E05AD4, bytes.fromhex('87e8e201'), 'a instrucao "if (r
 # A varredura (valor de 32 bits em todo deslocamento, par e impar; call/goto de 4 bytes da flash e da copia
 # da RAM) achou um unico valor vivo apontando para dentro: o "*" da tecla * do editor no modo 123
 # (0x01E60B58), que reaproveitava o fim do "C10.*"; ele vai para o "*" do B0 (0x01E5B6F8), que fica. Prova em
-# docs/engenharia-reversa.md, secao 29; o conferir.py a refaz (2j). Os bytes de fabrica da faixa se conferem
+# docs/reverse-engineering.md, secao 29; o conferir.py a refaz (2j). Os bytes de fabrica da faixa se conferem
 # pelo sha256 antes de gravar.
 CAMINHOS, CAMINHOS_FIM = 0x01E5AB60, 0x01E5B6E0
 # A reserva (v140): a tabela de menu de fabrica (TABELA), morta desde a v43: o unico acesso a ela era o ponteiro
@@ -152,7 +152,7 @@ MORTOS = ((0x01E5A768, 0x01E5A7D0), (0x01E5A7E0, 0x01E5A82E), (0x01E5AA00, 0x01E
 # (0x01E4AD7C, as duas chamadas trocadas pelo gancho_registra) e a da linha do limite (0x01E4AAA8, a chamada do
 # grafico trocada pelo gancho_limite; as outras quatro sao do b_esp_eixo, morto). Prova sobre a imagem montada, com
 # o pedaco da RAM desmontado em 0x02000000: nenhum valor de 32 bits aponta para dentro, em nenhum deslocamento, e
-# nenhum desvio de fora cai dentro (docs/engenharia-reversa.md, secao 38). Recebem rotinas do mensagem.c como estao,
+# nenhum desvio de fora cai dentro (docs/reverse-engineering.md, secao 38). Recebem rotinas do mensagem.c como estao,
 # e o .livre que elas deixam recebe o remoto.c.
 MORTOS += ((0x01E4AB2E, 0x01E4ABDC), (0x01E4ABE0, 0x01E4AC74), (0x01E4AFC6, 0x01E4B04C), (0x01E4AD7C, 0x01E4ADFE),
            (0x01E4AAA8, 0x01E4AB2A), (0x01E4B050, 0x01E4B0A0), (0x01E45D9A, 0x01E45DE6), (0x01E4AE02, 0x01E4AE44),
@@ -162,7 +162,7 @@ MORTOS += ((0x01E4AB2E, 0x01E4ABDC), (0x01E4ABE0, 0x01E4AC74), (0x01E4AFC6, 0x01
 # SCRAMBLE): so a tabela de fabrica, morta desde a v43 (o .reserva), apontava para elas. Cada faixa vai da entrada a
 # entrada seguinte, e a instrucao antes dela e um retorno ou um goto. Prova sobre a imagem de fabrica e a montada: nenhum
 # desvio de 2 ou de 4 bytes de fora cai dentro (os da copia da RAM pelo endereco de la, e os do codigo nosso), e nenhum
-# valor de 32 bits aponta para dentro, em nenhum deslocamento (docs/engenharia-reversa.md, secao 39). Recebem rotinas
+# valor de 32 bits aponta para dentro, em nenhum deslocamento (docs/reverse-engineering.md, secao 39). Recebem rotinas
 # que so o nosso codigo chama (o conferir.py 2b recusa as do PRECISA nelas), e o .text que elas deixam recebe o roger.
 MORTOS += ((0x01E3E25A, 0x01E3E32C), (0x01E3C6E8, 0x01E3C7AA), (0x01E3C7BE, 0x01E3C82E), (0x01E3CDAA, 0x01E3CDE2),
            (0x01E39928, 0x01E39956), (0x01E3D0E0, 0x01E3D10C), (0x01E3C91E, 0x01E3C946), (0x01E3C9A8, 0x01E3C9D0),
@@ -227,7 +227,7 @@ TELA_DESVIOS = (
 # v173: as rotinas de fabrica que desenham o radio (o modo de tela 2) sao trocadas inteiras por um goto na entrada, para o
 # gancho em C (tela.c), e o corpo delas, da instrucao depois do goto ao comeco da rotina seguinte, vira espaco de codigo
 # (.mortos31 a 35). Ate a v172 eram desvios da tela B, que voltavam a rotina de fabrica fora do modo 2. Provado no
-# desmontado de fabrica (docs/engenharia-reversa.md, secao 44): os corpos so desenham (na pilha e na memoria de video,
+# desmontado de fabrica (docs/reverse-engineering.md, secao 44): os corpos so desenham (na pilha e na memoria de video,
 # pelo janela() e pelo envia(), e os auxiliares 0x01E448A4, 0x01E44920 e 0x01E38988 tambem), e o que gravam fora disso
 # o gancho grava sempre: a banda e a faixa do AM (0x01E44FD6, 0x01E45020) e o nivel do medidor S (0x01E451BA). Nenhuma
 # delas devolve valor (todas terminam no envia()), e o conferir.py (2j) prova que nada aponta nem desvia para dentro
@@ -241,7 +241,7 @@ RADIO_B_FUNCOES = (
     # v186: o tom que o scan QT achou (modo 17), que a de fabrica escrevia no lugar do estado da tela antiga, por cima
     # do cartao do SCANNING. Os tres chamadores (0x01E47050, 0x01E479D8 e 0x01E47E7E) sao da busca de tom e nao leem o
     # que ela devolve; o corpo so escreve na pilha (o texto, pelo sprintf 0x01E19DCC) e na memoria de video (janela(),
-    # escreve() e envia()) - docs/engenharia-reversa.md, secao 49.
+    # escreve() e envia()) - docs/reverse-engineering.md, secao 49.
     (0x01E45BD2, bytes.fromhex('7704e29a'), 'b_scanqt_tom', 'o tom achado do scan QT'),
 )
 RADIO_B_FIM = {0x01E44FB0: 0x01E4508C, 0x01E449BA: 0x01E44B28, 0x01E44B28: 0x01E44C68, 0x01E45198: 0x01E4526C,
@@ -877,7 +877,7 @@ ESPECTRO_FUNCOES = (
 # v41, o espectro na tela B (src/telas.c e src/tela.c), com destino no .livre. Cada rotina de fabrica
 # que desenha um pedaco dele e trocada inteira (goto de 4 bytes na entrada), e a limpeza da entrada, a
 # janela de cada fatia do grafico e a linha do limite sao chamadas trocadas. Provado no desmontado de
-# fabrica (docs/engenharia-reversa.md, secao 11): todo sitio so e alcancado pelas portas do modo 20
+# fabrica (docs/reverse-engineering.md, secao 11): todo sitio so e alcancado pelas portas do modo 20
 # (o caso 20 do tbh dos modos, o caso 36 do das acoes de tecla, a queda do "se o modo nao for 20" do
 # laco principal e o "se o modo for 20" do laco do sinal, 0x01E46B8E); as cinco rotinas so sao
 # chamadas desses sitios, nenhuma constante aponta para elas, nada desvia para o meio delas, e elas so
@@ -1104,7 +1104,7 @@ PRECISA += ('gancho_som_fim',)
 # v190: a pasta SQL (src/ajustes.c, no TEMPRA): o MODE (NORMAL, SNR e VOICE), o NORMAL LEVEL (o SQUELCH de fabrica com o
 # nome novo, nome_squelch), o SNR LEVEL, o VOICE LEVEL, o HANG TIME e o TAIL CUT de fabrica. Os quatro novos guardam no
 # registro de 0xDC000 (ajustes.c), com copia na RAM; os modos entram na vigia (o estado 3) e na recepcao (os estados 4 e
-# 6) do laco do sinal, no lugar das duas rotinas de fabrica que leem o squelch (docs/engenharia-reversa.md, secao 54).
+# 6) do laco do sinal, no lugar das duas rotinas de fabrica que leem o squelch (docs/reverse-engineering.md, secao 54).
 ITENS_DEPOIS[ROGER_ITEM] += [
     dict(nome='MODE', molde=TDR_ITEM, flags=0, maximo=3, get='sql_modo_le', set='sql_modo_grava',
          titulo='titulo_sql_modo', exibe='sql_modo_opcoes', opcoes_cn='sql_modo_opcoes'),
@@ -1149,7 +1149,7 @@ ITENS_DEPOIS[ROGER_ITEM] += [
 GRUPOS['STYLE'] = ('FREQ COLOR', 'S-METER', 'THEME')
 PRECISA += ('tema_le', 'tema_grava', 'titulo_tema', 'tema_opcoes', 'freq_cor_le', 'freq_cor_grava', 'titulo_freq_cor',
             'freq_cor_opcoes', 'medidor_le', 'medidor_grava', 'titulo_medidor', 'medidor_opcoes', 'estilo_pinta')
-# v207: o SYSTEM > KEYPAD (docs/engenharia-reversa.md, secao 69): as teclas da frente do KSUN HF123D, um BJ-8300 com a A/B
+# v207: o SYSTEM > KEYPAD (docs/reverse-engineering.md, secao 69): as teclas da frente do KSUN HF123D, um BJ-8300 com a A/B
 # e a VFO/MR em duas posicoes da matriz que o BJ deixa vazias (0xFF em 0x01E60DD4, a tabela do 0x01E43D50: 5 colunas de 4
 # linhas, 4 B cada). Elas ganham os codigos crus 18 e 19 (teclado.h), que so o nosso codigo ve (rapido.c). O evento 30,
 # sem acao no BJ, troca a vigia na tela principal, como no KSUN HF123D: a entrada dele no tbh de 0x01E4BE28 (0x33A, o
@@ -1632,7 +1632,7 @@ def monta_menu(app, codigo, tela):
     return bytes(tabela), bytes(textos)
 
 
-# v174 e v176: o menu do radio (docs/engenharia-reversa.md, secao 44). Desde a v176 em duas pastas, como o principal: a
+# v174 e v176: o menu do radio (docs/reverse-engineering.md, secao 44). Desde a v176 em duas pastas, como o principal: a
 # entrada (0x01E49000) poe a tabela delas (tela.c radio_pastas, no .mortos31); a primeira abre os ajustes da banda e a
 # segunda a CH MEMORY do radio (radio_memorias, no .mortos31: NAME, DELETE e SAVE, listas no molde do MEMCH de fabrica, o
 # item 1, tipo 4, com as rotinas das listas do CH MEMORY, mensagem.c). Os ajustes (radio_ajustes e radio_ajustes_ssb, os

@@ -1,13 +1,9 @@
 # 📖 The BJ-8300 TEMPRA firmware wiki
 
-<p align="center">
-  <a href="README.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[🏠 Home page](../../README.en.md)
+[🏠 Home page](../../README.md)
 
 The full documentation of the TEMPRA V4.7T firmware and of Tempra Link. For a quick start, the
-[home page](../../README.en.md) has the summary and both ways to flash.
+[home page](../../README.md) has the summary and both ways to flash.
 
 | | |
 |---|---|

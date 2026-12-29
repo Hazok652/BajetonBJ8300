@@ -1,10 +1,6 @@
 # 📟 On the KSUN HF123D
 
-<p align="center">
-  <a href="ksun-hf123d.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[📖 Wiki](README.en.md) · [🏠 Home page](../../README.en.md)
+[📖 Wiki](README.en.md) · [🏠 Home page](../../README.md)
 
 The **KSUN HF123D** is a BJ-8300 under another name, with two more keys on the front. The TEMPRA firmware works on both,
 **with the same file**: on the KSUN HF123D, after flashing, you only have to tell the radio whose keypad it has, in

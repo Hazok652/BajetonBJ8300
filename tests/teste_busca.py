@@ -1,6 +1,6 @@
 """Confere a busca do firmware (v167 e v168: a espera por canal e o THRESHOLD do firmware/src/bancos.c) no PC: o bloco
 da busca sai do proprio bancos.c e roda sobre uma imitacao da tarefa de fabrica, como o desmontado a mostra
-(docs/engenharia-reversa.md, secao 40):
+(docs/reverse-engineering.md, secao 40):
 
   - a tarefa (0x01E46AC0), com o passo em [0x148BC]: no 1, a medida (busca_sinal no lugar de 0x01E44818); aberta, a
     conta (b[0x14691]) sobe, e na quarta seguida a busca para; fechada, o avanco (o gancho_scan no lugar de

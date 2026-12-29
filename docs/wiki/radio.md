@@ -1021,3 +1021,4 @@ Quantas vigias a tela principal mostra: **SINGLE** (só o A, em tela cheia; o EX
 
 As imagens desta página saem da prévia no PC ([firmware/previa/](../../firmware/previa/)), que roda o mesmo código de
 desenho que vai para o rádio.
+PLACEHOLDER
