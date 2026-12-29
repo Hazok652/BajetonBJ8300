@@ -1,10 +1,6 @@
 # 🗂️ The releases
 
-<p align="center">
-  <a href="versoes.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[📖 Wiki](README.en.md) · [🏠 Home page](../../README.en.md)
+[📖 Wiki](README.en.md) · [🏠 Home page](../../README.md)
 
 ## Older releases
 

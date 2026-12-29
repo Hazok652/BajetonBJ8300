@@ -1,5 +1,5 @@
 """Confere o tom achado do scan QT (v186) no PC: o tom_qt do firmware/src/telas.c, que monta o texto do cartao do estado
-no lugar da rotina de fabrica 0x01E45BD2 (docs/engenharia-reversa.md, secao 49), contra o que ela escrevia sem os
+no lugar da rotina de fabrica 0x01E45BD2 (docs/reverse-engineering.md, secao 49), contra o que ela escrevia sem os
 espacos ("   %3d.%0.1d" no CTCSS, "   D" + tres octais + "N" no DCS do codigo, "   %6X" no DCS cru e "   NONE ").
 As variantes sao as do b_scanqt_tom (tela.c): 2 + tipo + do_codigo, dos tres chamadores de fabrica. Compila o
 firmware/previa/previa.c, que inclui o tela.c, com o main trocado pelo do teste. Precisa do zig (pip install ziglang).

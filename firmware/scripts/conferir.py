@@ -258,7 +258,7 @@ if diferentes:
 # dados do TEMPRA como o montar.monta_tempra os faz; o fim da imagem onde o programa o calcula da corrente (0x01E13138:
 # o fim dela + a unidade + 31, arredondado para baixo; so nas imagens de 4 KB, porque as de 256 B ja nao seguem a regra
 # na fabrica); e a imagem terminando antes da VM (endereco absoluto, mais o deslocamento que o carregador tira do CRC
-# do app_dir_head). docs/engenharia-reversa.md, secoes 50 e 51.
+# do app_dir_head). docs/reverse-engineering.md, secoes 50 e 51.
 problemas = []
 dados_tempra, tamanho_tempra = montar.monta_tempra(blob_gravado)
 for e in entradas:
@@ -389,7 +389,7 @@ for p_ in problemas:
 # dela, os da copia que roda na RAM pelo endereco de la (0x02000000). A unica excecao e uma instrucao
 # cujos bytes, lidos como 32 bits, caem na faixa (montar.CODIFICACOES_FORA), e ela so vale com os bytes
 # exatos. A prova inteira, com o desmontado (os desvios curtos e condicionais, as tabelas de casos, o
-# alcance), esta em docs/engenharia-reversa.md, secao 16; isto aqui confere que nada mudou nela e que
+# alcance), esta em docs/reverse-engineering.md, secao 16; isto aqui confere que nada mudou nela e que
 # o nosso codigo nao abriu porta nova.
 problemas = []
 for reg, tipo, entradas_dec, oque in montar.DECODIFICADORES:
@@ -446,7 +446,7 @@ erros += problemas
 # em endereco impar -, nem call/goto de 4 bytes (os da flash pelo endereco dela, os da copia da RAM pelo de
 # la). As excecoes valem so com os bytes de fabrica: as entradas mortas (montar.CAMINHOS_MORTOS) e, so no de
 # fabrica, o "*" (montar.CAMINHOS_REMENDOS). No novo, o .livre e o proprio .caminhos sao codigo nosso, que
-# pode chamar e ler la. Prova inteira em docs/engenharia-reversa.md, secao 29.
+# pode chamar e ler la. Prova inteira em docs/reverse-engineering.md, secao 29.
 problemas = []
 o = montar.CAMINHOS - montar.BASE_APP
 if hashlib.sha256(bytes(app_velho[o:o + montar.CAMINHOS_FIM - montar.CAMINHOS])).hexdigest() != montar.CAMINHOS_SHA256:

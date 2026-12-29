@@ -1,7 +1,5 @@
 # What was found inside the BJ-8300
 
-> 🇧🇷 Português: [engenharia-reversa.md](engenharia-reversa.md)
-
 Everything below came out of the stock **V0.12** firmware and from measurements on the radio
 itself. Every address was checked in the disassembly (`firmware/scripts/desmonta.sh`) or proven
 over the cable. Where a conclusion came from an experiment, it says so.

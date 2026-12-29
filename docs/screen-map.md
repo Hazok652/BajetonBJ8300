@@ -1,7 +1,5 @@
 # Main screen map
 
-> 🇧🇷 Português: [mapa-da-tela.md](mapa-da-tela.md)
-
 Mapped on 2026-10-24 from the V0.12 disassembly, in two rounds: the first (v14) was incomplete and
 failed on the radio, the second closed the whole drawing path. Everything here carries an address;
 whatever has none is not proven, and says so.

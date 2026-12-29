@@ -1,10 +1,6 @@
 # 📻 The radio's features
 
-<p align="center">
-  <a href="radio.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[📖 Wiki](README.en.md) · [🏠 Home page](../../README.en.md)
+[📖 Wiki](README.en.md) · [🏠 Home page](../../README.md)
 
 The manual of the BJ-8300 (and of the [KSUN HF123D](ksun-hf123d.en.md)) with the TEMPRA **V4.7T** firmware: the keypad,
 the main screen, the menu and every item of the 20 folders, in the order they appear on the radio. Each item's number (`14-2`) is the same one you type in the menu

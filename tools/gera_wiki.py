@@ -22,21 +22,12 @@ from urllib.parse import quote
 
 REPO = 'https://github.com/tempraturbo/BajetonBJ8300'
 RAW = 'https://raw.githubusercontent.com/tempraturbo/BajetonBJ8300/main/'
-DOAR = 'https://www.paypal.com/donate/?hosted_button_id=2VPWYBMKBSJX6'
+DOAR = 'https://ko-fi.com/dawidzajac/tip'
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# arquivo de docs/wiki -> página da wiki, na ordem do menu lateral
+# docs/wiki file -> wiki page, in sidebar order
 PAGINAS = {
-    'README.md': ('Home', '📖 Início'),
-    'radio.md': ('Funções-do-rádio', '📻 Funções do rádio'),
-    'gravar.md': ('Gravar-o-firmware', '📥 Gravar o firmware'),
-    'ksun-hf123d.md': ('Usar-no-KSUN-HF123D', '📟 No KSUN HF123D'),
-    'tempra-link.md': ('Manual-do-Tempra-Link', '💻 Manual do Tempra Link'),
-    'celular.md': ('Tempra-Link-no-Android', '📱 Tempra Link no Android'),
-    'chirp.md': ('Usando-o-CHIRP', '🔌 Usando o CHIRP'),
-    'versoes.md': ('Versões', '🗂️ Versões'),
-    'desenvolvimento.md': ('Desenvolvimento', '🛠️ Desenvolvimento'),
-    'README.en.md': ('English', '📖 Start'),
+    'README.en.md': ('Home', '📖 Home'),
     'radio.en.md': ('Radio-features', "📻 The radio's features"),
     'gravar.en.md': ('Flashing-the-firmware', '📥 Flashing the firmware'),
     'ksun-hf123d.en.md': ('Using-it-on-the-KSUN-HF123D', '📟 On the KSUN HF123D'),
@@ -48,9 +39,8 @@ PAGINAS = {
 }
 
 
-# As páginas que são manuais: o índice delas vai no alto da própria página (entre os marcadores, refeito pelo
-# --indices) e na lateral da wiki, com as seções abaixo do nome da página e as subseções de cada uma abrindo e fechando.
-MANUAIS = ('radio.md', 'tempra-link.md', 'celular.md', 'radio.en.md', 'tempra-link.en.md', 'celular.en.md')
+# Manuals get a generated table of contents at the top and nested sections in the wiki sidebar.
+MANUAIS = ('radio.en.md', 'tempra-link.en.md', 'celular.en.md')
 INDICE_INI = '<!-- indice: gerado pelo tools/gera_wiki.py --indices; não editar à mão -->'
 INDICE_FIM = '<!-- /indice -->'
 INDICE = re.compile(re.escape(INDICE_INI) + r'\n.*?' + re.escape(INDICE_FIM), re.S)
@@ -152,13 +142,12 @@ def pagina(texto):
     return ''.join(partes)
 
 
-def menu(idioma):
-    """As páginas de um idioma na lateral, em HTML (os <details> dos manuais não vão dentro de lista em Markdown)."""
+def menu():
+    """Build the wiki sidebar in HTML (manual <details> elements cannot go inside a Markdown list)."""
     itens = []
     for arq, (nome, titulo) in PAGINAS.items():
-        if arq.endswith('.en.md') == (idioma == 'en'):
-            link = f'<a href="{REPO}/wiki/{quote(nome)}">{html.escape(titulo)}</a>'
-            itens.append(f'<li>{link}{lateral(arq, nome) if arq in MANUAIS else ""}</li>')
+        link = f'<a href="{REPO}/wiki/{quote(nome)}">{html.escape(titulo)}</a>'
+        itens.append(f'<li>{link}{lateral(arq, nome) if arq in MANUAIS else ""}</li>')
     return '<ul>\n' + '\n'.join(itens) + '\n</ul>'
 
 
@@ -178,11 +167,10 @@ def main(destino):
     velhos = indices(gravar=False)
     if velhos:
         sys.exit(f'índice desatualizado em {velhos}: rode python -I tools/gera_wiki.py --indices e commite')
-    saida['_Sidebar'] = (f'**[🏠 Página do projeto / Project page]({REPO})**\n\n**Português**\n\n{menu("pt")}\n\n'
-                         f'**English**\n\n{menu("en")}\n\n**[💚 Doar / Donate]({DOAR})**\n')
-    saida['_Footer'] = (f'Esta wiki é gerada de [`docs/wiki`]({REPO}/tree/main/docs/wiki) (commit `{commit}`): as '
-                        f'mudanças entram por lá. · This wiki is generated from `docs/wiki` (commit `{commit}`): changes '
-                        f'go in there. · [💚 Doar / Donate]({DOAR})\n')
+    saida['_Sidebar'] = (f'**[🏠 Project page]({REPO})**\n\n{menu()}\n\n'
+                         f'**[💚 Support on Ko-fi]({DOAR})**\n')
+    saida['_Footer'] = (f'This wiki is generated from [`docs/wiki`]({REPO}/tree/main/docs/wiki) (commit `{commit}`); '
+                        f'changes go in there. · [💚 Support on Ko-fi]({DOAR})\n')
     for nome, texto in saida.items():
         with open(os.path.join(destino, nome + '.md'), 'w', encoding='utf-8', newline='\n') as f:
             f.write(texto)

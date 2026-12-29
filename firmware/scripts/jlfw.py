@@ -232,7 +232,7 @@ def insere_tempra(img, chipkey, dados, cresce):
     """O arquivo TEMPRA (v187) na corrente, entre o cfg_tool.bin e o eq_cfg_hw.bin, que vai para depois dele com os
     mesmos bytes (cifrados no lugar novo); a imagem cresce `cresce` bytes e o resto fica apagado. O carregador regrava
     o arquivo inteiro quando o CRC dele muda, e tudo dali ao fim da imagem quando o tamanho muda (de uma imagem sem
-    ele: no lugar do eq_cfg_hw.bin passa a haver outro tamanho). docs/engenharia-reversa.md, secoes 50 e 51."""
+    ele: no lugar do eq_cfg_hw.bin passa a haver outro tamanho). docs/reverse-engineering.md, secoes 50 e 51."""
     base, arqs = corrente(img, chipkey)
     if [a['name'] for a in arqs] != ['app_area_head', 'tone', 'cfg_tool.bin', 'eq_cfg_hw.bin']:
         raise SystemExit(f"corrente inesperada: {[a['name'] for a in arqs]}")

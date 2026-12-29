@@ -1,6 +1,6 @@
 """Confere no PC a tela do QUICK ACCESS (firmware/src/rapido.c, rapido_tela) com o bipe das teclas (v205). A tela sai do
 proprio fonte e roda sobre uma imitacao do tempo, das teclas, da fila de sons (0x01E38B4C e 0x01E405E2) e do
-decodificador (docs/engenharia-reversa.md, secao 67): o som desliga o receptor e, no fim, mandaria duas mensagens para a
+decodificador (docs/reverse-engineering.md, secao 67): o som desliga o receptor e, no fim, mandaria duas mensagens para a
 tarefa da interface, parada na tela. Confere qual bipe cada tecla da, que cada um toca inteiro (v209), que nenhuma
 mensagem sai, que o receptor e o alto-falante voltam depois de cada som, que a tela so devolve com o som fechado, e que
 um decodificador que nunca acaba nao prende o radio.

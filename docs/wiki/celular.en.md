@@ -1,10 +1,6 @@
 # Tempra Link on the phone (Android): the manual
 
-<p align="center">
-  <a href="celular.md"><img src="../imagens/botao-portugues.svg" alt="Versão em português" height="56"></a>
-</p>
-
-[📖 Wiki](README.en.md) · [🏠 Home page](../../README.en.md)
+[📖 Wiki](README.en.md) · [🏠 Home page](../../README.md)
 
 **Tempra Link** on the phone controls and programs the radio over Bluetooth, with no cable: the radio's screen live on the
 phone, its keys and PTT, the channels, the banks, the settings, ROGER, the boot logo and the backups. It is free, in English
@@ -28,7 +24,7 @@ and in Portuguese, and works with the **Bajeton BJ-8300** and the **KSUN HF123D*
 <!-- indice: gerado pelo tools/gera_wiki.py --indices; não editar à mão -->
 - [1. Before you start](#1-before-you-start)
 - [2. Connecting to the radio](#2-connecting-to-the-radio): [The first time](#21-the-first-time) · [The radios used before](#22-the-radios-used-before) · [A firmware the app does not know](#23-a-firmware-the-app-does-not-know) · [The demo, with no radio](#24-the-demo-with-no-radio)
-- [3. Remote control](#3-remote-control): [The keys](#31-the-keys) · [PTT](#32-ptt) · [The Radio screen switch](#33-the-radio-screen-switch) · [When the link drops](#34-when-the-link-drops)
+- [3. Remote control](#3-remote-control): [The keys](#31-the-keys) · [PTT](#32-ptt) · [The Radio screen switch](#33-the-radio-screen-switch) · [When the link drops](#34-when-the-link-drops) · [Morse TX over Bluetooth](#35-morse-tx-over-bluetooth) · [Iambic keying over Bluetooth](#36-iambic-keying-over-bluetooth)
 - [4. Reading the radio and writing it back](#4-reading-the-radio-and-writing-it-back)
 - [5. Channels](#5-channels): [The list and the search](#51-the-list-and-the-search) · [Creating and editing](#52-creating-and-editing) · [Several at once](#53-several-at-once) · [The tools](#54-the-tools)
 - [6. Banks](#6-banks)
@@ -255,5 +251,5 @@ or C) and whether the alert has a **sound**. It comes off, and Android only asks
 - Use the programming **cable**.
 - The ROGER CUSTOM **piano**, and editing the channels like a spreadsheet.
 
-Its manual: [Tempra Link for Windows](tempra-link.en.md). The app's code is in
-[tempralink/celular](../../tempralink/LEIAME.md#o-app-do-celular-android), and whoever has Delphi can build it.
+its manual: [Tempra Link for Windows](tempra-link.en.md). The app's source is in
+[tempralink/celular](../../tempralink/).
