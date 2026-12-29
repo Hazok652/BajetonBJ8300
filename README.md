@@ -12,7 +12,7 @@ radio over the cable. The "T" in the version stands for **Tempra**.
 [see what to do](#-ksun-hf123d-the-same-firmware-works).
 
 <p align="center">
-  <a href="https://github.com/tempraturbo/BajetonBJ8300/wiki/English"><img src="https://img.shields.io/badge/Full%20documentation-0969da?style=for-the-badge&logo=bookstack&logoColor=white" alt="Full documentation"></a>
+  <a href="https://github.com/Hazok652/BajetonBJ8300/wiki/English"><img src="https://img.shields.io/badge/Full%20documentation-0969da?style=for-the-badge&logo=bookstack&logoColor=white" alt="Full documentation"></a>
   <a href="https://ko-fi.com/dawidzajac/tip"><img src="https://img.shields.io/badge/Ko--fi-F16061?logo=ko-fi&logoColor=white&style=for-the-badge" alt="Support this project on Ko-fi"></a>
 </p>
 

@@ -1,6 +1,6 @@
 """Gera a aba Wiki do GitHub a partir de docs/wiki, que é a fonte (versionada e conferida com o resto do repositório).
 
-Uso: python -I tools/gera_wiki.py <pasta do clone de https://github.com/tempraturbo/BajetonBJ8300.wiki.git>
+Uso: python -I tools/gera_wiki.py [--repo https://github.com/dono/repositorio] <pasta do clone da wiki>
 
 Apaga os .md da pasta e escreve uma página por arquivo de docs/wiki, com o _Sidebar.md e o _Footer.md. Nas páginas, o
 título (o "# " do alto) sai, porque a wiki já mostra o nome da página; os links para outra página de docs/wiki viram o
@@ -27,7 +27,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # docs/wiki file -> wiki page, in sidebar order
 PAGINAS = {
-    'README.en.md': ('Home', '📖 Home'),
+    'README.en.md': ('English', '📖 English'),
     'radio.en.md': ('Radio-features', "📻 The radio's features"),
     'gravar.en.md': ('Flashing-the-firmware', '📥 Flashing the firmware'),
     'ksun-hf123d.en.md': ('Using-it-on-the-KSUN-HF123D', '📟 On the KSUN HF123D'),
@@ -151,7 +151,12 @@ def menu():
     return '<ul>\n' + '\n'.join(itens) + '\n</ul>'
 
 
-def main(destino):
+def main(destino, repo=REPO):
+    if not re.fullmatch(r'https://github\.com/[^/\s]+/[^/\s]+', repo):
+        sys.exit(f'repositório inválido: {repo}')
+    global REPO, RAW
+    REPO = repo
+    RAW = repo.replace('https://github.com/', 'https://raw.githubusercontent.com/', 1) + '/main/'
     for nome in os.listdir(destino):
         if nome.endswith('.md'):
             os.remove(os.path.join(destino, nome))
@@ -161,6 +166,7 @@ def main(destino):
     for arq, (nome, _) in PAGINAS.items():
         with open(os.path.join(RAIZ, 'docs', 'wiki', arq), encoding='utf-8') as f:
             saida[nome] = pagina(f.read().replace('\r\n', '\n'))
+    saida['Home'] = saida['English']
     sobra = set(n for n in os.listdir(os.path.join(RAIZ, 'docs', 'wiki')) if n.endswith('.md')) - set(PAGINAS)
     if sobra:
         sys.exit(f'páginas de docs/wiki fora da tabela: {sorted(sobra)}')
@@ -178,7 +184,11 @@ def main(destino):
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == '--indices':
+    if len(sys.argv) == 2 and sys.argv[1] == '--indices':
         print('índices refeitos:', indices(gravar=True) or 'nenhum (já estavam em dia)')
-    else:
+    elif len(sys.argv) == 2:
         main(sys.argv[1])
+    elif len(sys.argv) == 4 and sys.argv[1] == '--repo':
+        main(sys.argv[3], sys.argv[2])
+    else:
+        sys.exit('uso: python -I tools/gera_wiki.py [--repo https://github.com/dono/repositorio] <pasta da wiki>')
