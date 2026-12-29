@@ -37,6 +37,10 @@ FIRMWARE(SOM_PARA, 0x01E402AC);        void SOM_PARA(void);         /* para o so
 FIRMWARE(SOM_TRATADOR, 0x01E2F256);    void SOM_TRATADOR(u32, u32, u32);
 unsigned ferr_pede(unsigned v);        /* medidores.c: o item da TOOLS que age pelo pedido */
 unsigned remoto_tecla(void);           /* remoto.c: a varredura, ou a tecla do controle remoto */
+unsigned keyer_active(void);
+unsigned keyer_read_paddles(void);
+void keyer_toggle_qsk(void);
+void redraw_keyer_status(void);
 void rapido_vagas_le(u8 *v);           /* ajustes.c */
 void rapido_vagas_grava(const u8 *v);
 void rapido_resumo(char *s);
@@ -457,6 +461,15 @@ enum { LAT_AB = LAT_NADA + 1, LAT_VM };          /* so das teclas do KSUN HF123D
 static const u8 evento_lateral[LAT_VM + 1] = {7, 10, 28, 29, 12, 3, 36, 5, 0, 33, 0, 0, 30, 31};
 static const u8 funcao_ksun[4] = {LAT_AB, LAT_RAPIDO, LAT_VM, LAT_ESPECTRO};    /* o curto e o segurado de cada uma */
 
+/* The stock call-tone handler must see PF3 press and release events during TX. */
+__attribute__((noinline)) static unsigned pf3_call_tone_event(unsigned anterior, unsigned tecla)
+{
+    if (TX_ESTADO != 1 || ALARME == 1 ||
+        (tecla != TECLA_PF3 && (tecla != 255 || anterior != TECLA_PF3)))
+        return 0;
+    return 1;
+}
+
 /* A funcao da tecla a (o PF3 e a VFO/MR sao os impares), ou FICA_COM_A_FABRICA. A parte, para a laterais_tecla nao
  * passar da pilha de antes: a lanterna, embaixo dela, e o caminho mais fundo do laco do sinal (scripts/pilha.py). */
 #define FICA_COM_A_FABRICA 255u
@@ -471,6 +484,19 @@ __attribute__((noinline)) static unsigned tecla_funcao(unsigned a, unsigned long
     return ALARME == 1 || (MODO_TELA == 1 && f != LAT_PTT) ? FICA_COM_A_FABRICA : f;
 }
 
+__attribute__((noinline)) static unsigned keyer_handle_qsk_button(void)
+{
+    if (TX_ESTADO || ALARME || !keyer_active())
+        return 0;
+    ANTERIOR = 255;
+    if (!keyer_read_paddles()) {                 /* A held paddle can mask PF3 in the key scan. */
+        keyer_toggle_qsk();
+        LUZ_ABR();
+        redraw_keyer_status();
+    }
+    return 1;
+}
+
 unsigned laterais_tecla(unsigned k)
 {
     unsigned a = ANTERIOR, longa = k == a && CONTA_TECLA >= 98, f;
@@ -478,6 +504,10 @@ unsigned laterais_tecla(unsigned k)
 
     if ((a > TECLA_PF3 && !TECLA_KSUN(a)) || (!longa && (k == a || LIDA_1 != k || LIDA_2 != k)))
         return 0;
+    if (pf3_call_tone_event(a, k))
+        return 0;
+    if (a == TECLA_PF3 && !longa && keyer_handle_qsk_button())
+        return 1;
     f = tecla_funcao(a, longa);
     if (f == FICA_COM_A_FABRICA)
         return 0;
