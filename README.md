@@ -13,7 +13,7 @@ radio over the cable. The "T" in the version stands for **Tempra**.
 
 <p align="center">
   <a href="https://github.com/tempraturbo/BajetonBJ8300/wiki/English"><img src="https://img.shields.io/badge/Full%20documentation-0969da?style=for-the-badge&logo=bookstack&logoColor=white" alt="Full documentation"></a>
-  <a href="https://ko-fi.com/dawidzajac/tip"><img src="https://img.shields.io/badge/Support_this_project_on_Ko-fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support this project on Ko-fi"></a>
+  <a href="https://ko-fi.com/dawidzajac/tip"><img src="https://img.shields.io/badge/Ko--fi-F16061?logo=ko-fi&logoColor=white&style=for-the-badge" alt="Support this project on Ko-fi"></a>
 </p>
 
 > [!TIP]
@@ -241,7 +241,7 @@ watch. Everything here is, and will stay, **free**, to use, study and modify.
 If this fork's Morse code keyer helped you, consider supporting **Hazok652**. Any amount helps fund continued
 development, testing and maintenance of the fork.
 
-<p align="center"><a href="https://ko-fi.com/dawidzajac/tip"><img src="https://img.shields.io/badge/Support_this_project_on_Ko-fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support this project on Ko-fi"></a></p>
+<p align="center"><a href="https://ko-fi.com/dawidzajac/tip"><img src="https://img.shields.io/badge/Ko--fi-F16061?logo=ko-fi&logoColor=white&style=for-the-badge" alt="Support this project on Ko-fi"></a></p>
 
 **Thank you!** Every donation is a sign that it is worth carrying on. 📻
 
