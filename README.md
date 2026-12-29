@@ -1,5 +1,8 @@
 # Bajeton BJ-8300 — TEMPRA firmware V4.7T
 
+This is the **Hazok652 fork** of the original TEMPRA project, maintained for Morse code keyer modifications.
+For the original upstream firmware and documentation, see [tempraturbo/BajetonBJ8300](https://github.com/tempraturbo/BajetonBJ8300).
+
 New firmware for the **Baojie/Bajeton BJ-8300** radio, built by reverse engineering the stock V0.12 firmware: a
 **folder menu**, **triple watch**, **APRS and Morse**, **16 channel banks**, a **new screen** across the whole radio and
 **remote control from the PC**. It comes with **Tempra Link**, the program that flashes the firmware and programs the
@@ -9,16 +12,14 @@ radio over the cable. The "T" in the version stands for **Tempra**.
 [see what to do](#-ksun-hf123d-the-same-firmware-works).
 
 <p align="center">
-  <a href="https://github.com/tempraturbo/BajetonBJ8300/releases/latest"><img src="https://img.shields.io/badge/Download%20V4.7T-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download V4.7T"></a>
-  <a href="https://play.google.com/store/apps/details?id=com.tempraturbo.tempralink"><img src="https://img.shields.io/badge/Android%20app-01875f?style=for-the-badge&logo=googleplay&logoColor=white" alt="The Android app, on the Play Store"></a>
   <a href="https://github.com/tempraturbo/BajetonBJ8300/wiki/English"><img src="https://img.shields.io/badge/Full%20documentation-0969da?style=for-the-badge&logo=bookstack&logoColor=white" alt="Full documentation"></a>
-  <a href="https://ko-fi.com/dawidzajac/tip">Support the project on Ko-fi</a>
+  <a href="https://ko-fi.com/dawidzajac/tip"><img src="https://img.shields.io/badge/Support_this_project_on_Ko-fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support this project on Ko-fi"></a>
 </p>
 
 > [!TIP]
-> **💚 This project is free, and it lives on donations.** If your BJ-8300 got better with it, buy the project a coffee:
-> every donation means time for new features, gear to test on and the next version coming out.
-> [**Support the project on Ko-fi**](https://ko-fi.com/dawidzajac/tip)
+> **💚 Support the Hazok652 fork.** The Ko-fi support links on this page support **Hazok652** and the continued
+> development of the Morse code keyer modifications. Donations are not for the upstream TEMPRA project.
+> [**Support this project on Ko-fi**](https://ko-fi.com/dawidzajac/tip)
 
 ### 📑 On this page
 
@@ -48,7 +49,7 @@ radio over the cable. The "T" in the version stands for **Tempra**.
 >
 > 1. **✅ Recommended: with Tempra Link 1.7.** When it opens, the one you already have shows **There is a new Tempra Link:
 >    version 1.7** at the top: click **Update...** and **Yes**, and it downloads 1.7, checks it, replaces itself with it
->    and opens again (or download `TempraLink-BJ8300_v1.7.exe` from the [V4.7T release](https://github.com/tempraturbo/BajetonBJ8300/releases/latest)). Then, on the Firmware page, **Download and flash V4.7T**.
+>    and opens again (or download `TempraLink-BJ8300_v1.7.exe` from the [V4.7T release](https://github.com/Hazok652/BajetonBJ8300/releases/latest)). Then, on the Firmware page, **Download and flash V4.7T**.
 > 2. **Or flash V4.7T with BinTalk**, the stock flasher, with `BJ8300_BANK_v4.7T.anc` from the release.
 
 ---
@@ -100,7 +101,7 @@ with nothing to download by hand) and then programs the whole radio over the cab
 - 💾 **A backup** of every reading, and it **updates itself** from GitHub.
 - 📱 **On the phone too:** [the Android app](#-tempra-link-on-the-phone-the-radio-from-android), over Bluetooth.
 
-**[⬇️ Download Tempra Link](https://github.com/tempraturbo/BajetonBJ8300/releases/latest)** ·
+**[⬇️ Download Tempra Link](https://github.com/Hazok652/BajetonBJ8300/releases/latest)** ·
 **[📖 The manual, with every screen](https://github.com/tempraturbo/BajetonBJ8300/wiki/Tempra-Link-manual)**
 
 ---
@@ -148,7 +149,7 @@ same the stock CPS uses). Two ways:
 
 ### 🚀 With Tempra Link: automatic
 
-1. Download and open `TempraLink-BJ8300_v1.7.exe`, from the [V4.7T release](https://github.com/tempraturbo/BajetonBJ8300/releases/latest).
+1. Download and open `TempraLink-BJ8300_v1.7.exe`, from the [V4.7T release](https://github.com/Hazok652/BajetonBJ8300/releases/latest).
 2. With the radio on and the cable plugged into the PC, click **Read from radio**. Seeing the stock firmware, it offers
    to download and flash V4.7T: **Yes**.
 3. When it asks, turn the radio off and turn it on holding **PTT2 + the shortcut key**, until `UPDATE` shows, and
@@ -163,7 +164,7 @@ same the stock CPS uses). Two ways:
 
 ### 🔧 With BinTalk: the factory flasher
 
-1. Download `BJ8300_BANK_v4.7T.anc` and `BinTalk-V1.1.zip` from the [V4.7T release](https://github.com/tempraturbo/BajetonBJ8300/releases/latest),
+1. Download `BJ8300_BANK_v4.7T.anc` and `BinTalk-V1.1.zip` from the [V4.7T release](https://github.com/Hazok652/BajetonBJ8300/releases/latest),
    and open `BinTe ANC Bootloader.exe`.
 2. Pick the `.anc`, the cable's COM port and **115200**.
 3. Turn the radio off and turn it on holding **PTT2 + the shortcut key**, until `UPDATE` shows, and click **Update**.
@@ -204,7 +205,7 @@ have not been tested on one yet. **[What each key does, and the full step by ste
 
 ## 🔌 How to use CHIRP with this firmware
 
-Load the `bj8300_v4.7TEMPRA.py` module from the [V4.7T release](https://github.com/tempraturbo/BajetonBJ8300/releases/latest)
+Load the `bj8300_v4.7TEMPRA.py` module from the [V4.7T release](https://github.com/Hazok652/BajetonBJ8300/releases/latest)
 into CHIRP (**File → Load Module**, with developer mode on) and pick **Bajeton → BJ8300_v4.7TEMPRA**. CHIRP's stock models
 (Bajeton BJ7800 and Radtel RT-920) do not work with this firmware. **[The step by step →](https://github.com/tempraturbo/BajetonBJ8300/wiki/Using-CHIRP)**
 
@@ -237,11 +238,10 @@ byte, with no vendor documentation at all, every routine mapped in the disassemb
 versions, nearly all of them flashed and tested on a real radio, until the new screen and triple
 watch. Everything here is, and will stay, **free**, to use, study and modify.
 
-If your BJ-8300 got better — the banks sorted out your channels, TRIPLE watches three frequencies,
-the scramble now talks to your friend's Baofeng, the spectrum got faster —, consider buying the project a coffee. Any amount
-helps: it means time for new features, gear to test on, and the next version coming out.
+If this fork's Morse code keyer helped you, consider supporting **Hazok652**. Any amount helps fund continued
+development, testing and maintenance of the fork.
 
-<p align="center"><a href="https://ko-fi.com/dawidzajac/tip"><strong>Support the project on Ko-fi</strong></a></p>
+<p align="center"><a href="https://ko-fi.com/dawidzajac/tip"><img src="https://img.shields.io/badge/Support_this_project_on_Ko-fi-FF5E5B?style=for-the-badge&logo=kofi&logoColor=white" alt="Support this project on Ko-fi"></a></p>
 
 **Thank you!** Every donation is a sign that it is worth carrying on. 📻
 
@@ -258,9 +258,9 @@ helps: it means time for new features, gear to test on, and the next version com
 - The documents in `docs/referencias/` (Beken's and Skyworks' manuals, an excerpt of fagci's
   firmware and armel's SSTV app, the latter under **Apache-2.0**) belong to their makers and
   authors, each under its own terms ([list](docs/referencias/README.en.md)).
-- Everything else (bank code, scripts, tools, Tempra Link and documentation) is by **tempraturbo**, under the
+- The upstream code (bank code, scripts, tools, Tempra Link and documentation) is by **tempraturbo**. Fork-specific
+  modifications are by **Hazok652**, under the
   **[MIT](LICENSE)** licence (0BSD up to V4.5T): use, copy, modify and distribute it for any purpose, commercial
-  ones included, **keeping the copyright notice in [LICENSE](LICENSE)**, which credits tempraturbo and this
-  project. What MIT does not cover is listed in [NOTICE](NOTICE).
+  ones included, **keeping the copyright notices in [LICENSE](LICENSE)**. What MIT does not cover is listed in [NOTICE](NOTICE).
 
 No warranty of any kind. You are responsible for whatever you flash onto your radio.

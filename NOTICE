@@ -3,8 +3,8 @@ BajetonBJ8300: licence notes
 The MIT licence in LICENSE covers the bank code, the build and verification scripts, the
 cable and analysis tools, Tempra Link and the documentation in this repository.
 Up to V4.5T it was the Zero-Clause BSD (0BSD); since V4.6T it is MIT, which
-keeps the same freedoms and asks that the copyright notice in LICENSE (the credit to
-tempraturbo and this project) stays with every copy. It does NOT cover the
+keeps the same freedoms and asks that the copyright notices in LICENSE (the credits to
+tempraturbo and to Hazok652 for the fork modifications) stay with every copy. It does NOT cover the
 third-party parts kept here, which stay under their own terms:
 
 - the CHIRP driver in chirp/ (bj8300_v<version>TEMPRA.py): derived from CHIRP's
